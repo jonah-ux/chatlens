@@ -114,6 +114,18 @@ python3 demos/recovery_trace_roundtrip.py
 
 It builds a bounded redacted envelope, writes JSONL, and validates the envelope through the public import surface. The output proves integrity and redaction for synthetic events only.
 
+### Verify a redacted handoff
+
+From a checkout of this branch with ChatLens installed, run
+`python3 demos/synthetic_handoff.py`. The demo creates disposable synthetic
+stores, exports a trace through the CLI, and validates it as a receiver without
+access to the source store. It checks that fictional contact details and a token
+are absent, that the evidence artifact matches the trace digest, and that an
+edited trace is rejected. The final JSON reports each check. Evidence is marked
+`observed` because a transcript is not proof that the reported work succeeded.
+No real session store or network service is used. This demo is available from
+the source checkout and is not included in the v0.4.0 release.
+
 ## Supported inputs
 
 | Source | Discovery | Notes |
